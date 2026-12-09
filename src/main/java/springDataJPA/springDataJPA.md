@@ -172,3 +172,69 @@ deleteAllInBatch()
 deleteAllByIdInBatch()
 getReferenceById()
 ```
+## Projection
+
+Projection means fetching only the required fields from the database instead of loading the complete entity.
+
+Normally, when you query an entity:
+
+    List<Employee> findAll();
+
+JPA retrieves the complete Employee entity:
+
+    Employee
+    ├── id
+    ├── name
+    ├── email
+    ├── salary
+    ├── department
+    ├── address
+    └── ...
+
+With a projection, you can request only what you need:
+
+    Employee
+    ├── name
+    └── email
+
+### Why use Projection?
+
+Projections are mainly used when:
+
+* You don't need all entity fields.
+* You want to reduce unnecessary data retrieval.
+* You want lightweight query results.
+* You are building DTO-like responses.
+* You want better performance for read-only use cases.
+
+### Main Types of Projections
+
+Spring Data JPA mainly provides:
+
+* Interface-based Projection — most commonly used
+* Class/DTO-based Projection
+* Dynamic Projection
+
+You will also encounter Open Projections, but they are generally less important for modern Spring Data JPA usage
+
+```
+                    ENTITY
+                      │
+             Complete persistent
+                  data model
+                      │
+          ┌───────────┴───────────┐
+          │                       │
+   Need complete data?       Need selected data?
+          │                       │
+          ▼                       ▼
+       ENTITY                PROJECTION
+                                  │
+                     ┌────────────┼────────────┐
+                     │            │            │
+                 Interface       DTO         Record
+                     │            │            │
+                     └────────────┴────────────┘
+                              Read-oriented
+                                result
+```
