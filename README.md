@@ -32,3 +32,6 @@ Spring is a comprehensive, modular Java framework designed to simplify the devel
 
 ## 3. Spring Data JPA
 [Spring Data JPA](./src/main/java/springDataJPA/springDataJPA.md)
+
+## 4. Spring Web MVC
+[Spring Web MVC](./src/main/java/springWebMVC/springMVCTopics.md)

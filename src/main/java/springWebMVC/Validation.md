@@ -345,6 +345,7 @@ public interface UpdateGroup {
  ```
 
 These are marker interfaces used to identify validation groups.
+
 **Step 2**: Define validation rules
 ```java
 public class UserDTO {

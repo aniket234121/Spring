@@ -1,9 +1,4 @@
 # Spring Boot Exception Handling — Complete Notes
-
-**Preparation Level:** Professional / Job Switch  
-**Framework:** Spring Boot 2.7 (Java 8 compatible)  
-**Module:** Spring Web MVC / REST API
-
 ---
 
 # 1. Java Exceptions in REST APIs
