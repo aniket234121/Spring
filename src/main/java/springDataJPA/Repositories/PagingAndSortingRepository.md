@@ -451,3 +451,82 @@ Records:
     6 ───────── 10      Page 1
     11 ──────── 15      Page 2
 
+**OR**
+
+## When you return a Page<ProductResponse>
+
+from a Spring Boot GET endpoint, Spring Boot converts the Page object into a JSON response containing product data along with pagination metadata.
+
+Let's understand with your Product API.
+### 1. Controller
+  ```java
+   @GetMapping
+public Page<ProductResponse> getAllProducts(
+        @RequestParam(defaultValue = "0") int page,
+        @RequestParam(defaultValue = "5") int size) {
+
+    Pageable pageable = PageRequest.of(page, size);
+
+    return productService.getAllProducts(pageable);
+}
+
+  ```
+
+### 2. Service
+   ```java
+   public Page<ProductResponse> getAllProducts(Pageable pageable) {
+
+    return productRepository.findAll(pageable)
+            .map(productMapper::toResponse);
+}
+
+   ```
+
+Notice that Page.map() converts each Product entity into a ProductResponse while preserving pagination information.
+### 3. Postman request
+
+      GET http://localhost:8080/products?page=0&size=5
+
+
+Suppose your database contains 12 products.
+### 4. Expected JSON response
+  
+ 200 OK
+```json
+   {
+   "content": [
+   {
+   "id": 1,
+   "productName": "Laptop",
+   "productDescription": "Gaming Laptop",
+   "productPrice": 75000.0,
+   "productQuantity": 10
+   },
+   {
+   "id": 2,
+   "productName": "Mouse",
+   "productDescription": "Wireless Mouse",
+   "productPrice": 1200.0,
+   "productQuantity": 20
+   }
+   ],
+   "pageable": {
+   "pageNumber": 0,
+   "pageSize": 5,
+   "offset": 0,
+   "paged": true,
+   "unpaged": false
+   },
+   "totalElements": 12,
+   "totalPages": 3,
+   "last": false,
+   "first": true,
+   "size": 5,
+   "number": 0,
+   "numberOfElements": 5,
+   "empty": false
+   }
+```
+
+
+The example shows only two product objects for readability; an actual first-page response would contain five if five products are available.
