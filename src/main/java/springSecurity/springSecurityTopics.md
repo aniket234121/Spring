@@ -5,6 +5,7 @@
 **Recommended Stack:** Spring Boot 3+, Spring Security 6+, Java 17+.
 
 ## 1. Security Fundamentals
+[fundamentals](./Fundamentals.md)
 
 | # | Topic | Importance |
 |---:|---|:---:|
@@ -19,6 +20,7 @@
 | 9 | HTTPS and TLS Basics | ⭐⭐⭐⭐ |
 
 ## 2. Spring Security Fundamentals and Architecture
+[Spring security fundamentals](./SpringSecurityFundamentals.md)
 
 | # | Topic | Importance |
 |---:|---|:---:|
